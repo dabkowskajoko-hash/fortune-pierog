@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasło dnia</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4f1ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #3a3a3a;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 420px;
+  padding: 60px 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* PIERÓG */
+.pierog {
+  position: relative;
+  width: 260px;
+  height: 160px;
+  margin: 0 auto 50px;
+}
+
+/* SKORUPKA */
+.shell {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #e7d6c3;
+  border-radius: 0 0 160px 160px;
+  transform-origin: top center;
+  animation: openShell 7s ease-in-out forwards;
+  z-index: 2;
+}
+
+/* PAPIER */
+.paper {
+  position: absolute;
+  width: 210px;
+  left: 25px;
+  bottom: 0;
+  background: #fff;
+  padding: 24px 20px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(45px);
+  animation: showPaper 7s ease-in-out forwards;
+  animation-delay: 3s;
+  z-index: 1;
+}
+
+.day {
+  font-size: 0.7em;
+  letter-spacing: 0.18em;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+.text {
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+/* ANIMACJE */
+@keyframes openShell {
+  0% { transform: rotateX(0deg); }
+  45% { transform: rotateX(0deg); }
+  100% { transform: rotateX(70deg); }
+}
+
+@keyframes showPaper {
+  0% { opacity: 0; transform: translateY(45px); }
+  65% { opacity: 0; }
+  100% { opacity: 1; transform: translateY(-50px); }
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 0.75em;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <div class="pierog">
+    <div class="shell"></div>
+    <div class="paper">
+      <div class="day" id="day"></div>
+      <div class="text" id="text"></div>
+    </div>
+  </div>
+
+  <div class="footer">hasło na dziś</div>
+</div>
+
+<audio id="paperSound" autoplay>
+  <source src="paper.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const fortunes = [
+  "Nie wszystko dziś musi się udać. I to też jest okej.",
+  "Zrób jedną rzecz wolniej. Reszta poczeka.",
+  "Jeśli czujesz chaos — to znaczy, że coś się układa.",
+  "Dziś możesz nie mieć planu.",
+  "Małe rzeczy też liczą się jako sukces.",
+  "Oddychaj. Nikt Cię nie goni.",
+  "Nie wszystko wymaga Twojej energii.",
+  "Zrób miejsce na to, co miłe.",
+  "Dziś wystarczy, że jesteś.",
+  "Nie musisz ogarniać wszystkiego naraz.",
+  "Jeśli coś nie wyszło — świat nadal stoi.",
+  "Pozwól sobie na zwyczajny dzień.",
+  "Nie poprawiaj tego, co już jest dobre.",
+  "Czasem najlepsze pomysły przychodzą później.",
+  "Możesz dziś odpuścić jedną rzecz.",
+  "To, co robisz, ma sens — nawet jeśli go nie widać.",
+  "Nie wszystko musi być produktywne.",
+  "Dziś liczy się miękkość.",
+  "Zatrzymaj się na chwilę, serio.",
+  "Nie spiesz się. Naprawdę.",
+  "Wystarczy jeden dobry moment.",
+  "Dziś nie musisz być najlepszą wersją siebie.",
+  "Zrób coś tylko dlatego, że chcesz.",
+  "Nie każdy dzień musi być przełomowy.",
+  "Jesteś dokładnie tam, gdzie trzeba.",
+  "Daj sobie trochę luzu.",
+  "To normalne, że nie wszystko gra.",
+  "Małe przyjemności są pełnoprawne.",
+  "Nie musisz się spieszyć z decyzją.",
+  "Zrób dziś coś po swojemu.",
+  "Nie wszystko trzeba wiedzieć od razu.",
+  "Dzień też ma prawo być nieidealny.",
+  "Wystarczy, że zrobisz tyle, ile możesz.",
+  "Czasem nicnierobienie to plan.",
+  "Zrób sobie dziś trochę dobrze.",
+  "To jest wystarczające."
+];
+
+const today = Math.floor(Date.now() / 86400000);
+const index = today % fortunes.length;
+
+document.getElementById("day").textContent = "DZIEŃ " + (index + 1);
+document.getElementById("text").textContent = fortunes[index];
+
+setTimeout(() => {
+  const sound = document.getElementById("paperSound");
+  sound.volume = 0.2;
+  sound.play().catch(()=>{});
+}, 3000);
+</script>
+
+</body>
+</html>
